@@ -78,6 +78,10 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold-2),var(--go
 .facts b{display:block;font:600 1.15rem var(--display);color:var(--text)}
 
 .scene:first-of-type{min-height:88vh;min-height:88svh}
+.scene.about{min-height:auto;padding-block:64px}
+.scene.about .copy{max-width:780px;gap:26px}
+.aboutList{display:grid;gap:22px}
+.aboutList p{color:var(--muted)}
 #catalog{padding-top:44px;scroll-margin-top:50px}
 .shelf{color:var(--muted);margin:-8px 0 18px;font-size:.93rem}
 .block{background:linear-gradient(180deg,transparent,var(--bg) 90px);padding-block:90px 60px;scroll-margin-top:30px}
@@ -167,14 +171,16 @@ textarea{font:500 .88rem/1.5 var(--body);min-height:210px;resize:vertical}
   .facts li{padding:8px 14px}
   #glow{--gx:50%!important}
 }
-@media (max-width:760px){.scene:first-of-type{min-height:100vh;min-height:100svh}.facts{display:none}}
+@media (max-width:760px){.scene:first-of-type{min-height:100vh;min-height:100svh}.facts{display:none}
+  .scene.about{padding-block:40px;align-items:flex-start}
+  .scene.about::before{inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent)}}
 @media (max-width:560px){.tools .word{display:none}.optrow{grid-template-columns:minmax(0,1fr) auto}.optrow output{grid-column:1/-1}.grid,.grid.four{grid-template-columns:1fr}.logo{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<script type="application/json" id="settings">{"prices":{"mix":{"05":2500,"1":4000},"buck":{"05":2500,"1":4000},"almond":{"250":3750,"500":7500},"peanut":{"250":2000,"500":4000},"hazel":{"250":3500,"500":7500},"cashew":{"250":3750,"500":7500}},"stock":{"mix":false,"buck":false,"almond":true,"peanut":false,"hazel":false,"cashew":false},"opt":{"almond":9000,"hazel":9000,"cashew":9000},"optMin":25000,"theme":{"bg":"#0c0805","surface":"#17100a","text":"#f9f0e1","accent":"#f5ae24","label":"#1b1108","font":"modern","shape":"round","decor":true}}</script>
+<script type="application/json" id="settings">{"prices":{"mix":{"05":2500,"1":4000},"buck":{"05":2500,"1":4000},"almond":{"250":4000,"500":7500},"peanut":{"250":2000,"500":4000},"hazel":{"250":4000,"500":7500},"cashew":{"250":4000,"500":7500}},"stock":{"mix":false,"buck":false,"almond":true,"peanut":false,"hazel":false,"cashew":false},"opt":{"almond":9000,"hazel":9000,"cashew":9000},"optMin":25000,"theme":{"bg":"#0c0805","surface":"#17100a","text":"#f9f0e1","accent":"#f5ae24","label":"#1b1108","font":"modern","shape":"round","decor":true}}</script>
 <template id="app"><div id="intro" aria-hidden="true">
   <div class="intro-drop-wrap"><span class="intro-drop"></span><span class="intro-ripple"></span></div>
   <div class="intro-mark"><i></i><span>Kavkaz shop</span></div>
@@ -198,8 +204,8 @@ textarea{font:500 .88rem/1.5 var(--body);min-height:210px;resize:vertical}
 
   <section class="block" id="catalog"><div class="wrap">
     <div class="head"><div><h2>Каталог</h2><p>Нет в наличии? Сделайте предзаказ.</p></div><a class="btn ghost" href="#wholesale">Купить оптом</a></div>
-    <h3 class="group">Мёд</h3><div class="grid" id="grid-honey"></div>
-    <h3 class="group">Урбеч — паста из орехов</h3><p class="shelf">Срок годности: от 9 до 12 месяцев.</p><div class="grid four" id="grid-urbech"></div>
+    <h3 class="group">Мёд с Алтая</h3><div class="grid" id="grid-honey"></div>
+    <h3 class="group">Урбеч с Дагестана</h3><p class="shelf">Срок годности: от 9 до 12 месяцев.</p><div class="grid four" id="grid-urbech"></div>
   </div></section>
 
   <section class="block" id="wholesale"><div class="wrap">
@@ -219,24 +225,18 @@ textarea{font:500 .88rem/1.5 var(--body);min-height:210px;resize:vertical}
     </div>
   </div></section>
 
-  <section class="scene right" id="about"><div class="wrap"><div class="copy">
-    <h2>Вкус зависит от того, что цветёт</h2>
-    <p>Разнотравье и гречишный мёд отличаются цветом, ароматом и вкусом. Всё зависит от того, что цвело рядом с ульем.</p>
-  </div></div></section>
-
-  <section class="scene"><div class="wrap"><div class="copy">
-    <h2>Загустел? Так и должно быть</h2>
-    <p>Натуральный мёд со временем кристаллизуется. Чтобы он снова стал жидким, прогрейте банку на водяной бане не выше 40 °C.</p>
-  </div></div></section>
-
-  <section class="scene right"><div class="wrap"><div class="copy">
-    <h2>От улья до вашего стола</h2>
-    <p>Храните банку закрытой, в сухом месте без прямого солнца. Берите мёд сухой ложкой, и вкус сохранится надолго.</p>
+  <section class="scene right about" id="about"><div class="wrap"><div class="copy">
+    <h2>О мёде</h2>
+    <div class="aboutList">
+      <div><h3>Вкус зависит от того, что цветёт</h3><p>Разнотравье и гречишный мёд отличаются цветом, ароматом и вкусом. Всё зависит от того, что цвело рядом с ульем.</p></div>
+      <div><h3>Загустел? Так и должно быть</h3><p>Натуральный мёд со временем кристаллизуется. Чтобы он снова стал жидким, прогрейте банку на водяной бане не выше 40 °C.</p></div>
+      <div><h3>От улья до вашего стола</h3><p>Храните банку закрытой, в сухом месте без прямого солнца. Берите мёд сухой ложкой, и вкус сохранится надолго.</p></div>
+    </div>
     <a class="btn" href="#catalog">Перейти в каталог</a>
   </div></div></section>
 
   <section class="block" id="benefits"><div class="wrap">
-    <div class="head"><h2>Урбеч — <span class="slogan">Сытно, Вкусно, Сладко</span></h2></div>
+    <div class="head"><h2>Урбеч — <span class="slogan">Сытно, вкусно, сладко</span></h2></div>
     <p class="lead">Урбеч — традиционная дагестанская паста из перемолотых орехов или семян. В нашем урбече орехи и 10% сахара. Орехи дают растительный белок, полезные жиры и клетчатку, поэтому урбеч хорошо насыщает. Его мажут на хлеб, добавляют в кашу и едят с мёдом. Срок годности урбеча — от 9 до 12 месяцев.</p>
     <div class="benefits">
       <div><h3>Миндальный урбеч</h3><p>Источник витамина E, магния и клетчатки. У него мягкий ореховый вкус.</p></div>
@@ -316,8 +316,8 @@ textarea{font:500 .88rem/1.5 var(--body);min-height:210px;resize:vertical}
 const SHOP = { whatsapp: "79894512902", currency: "₸" };
 // цены, наличие, опт и тема лежат в блоке <script id="settings"> и меняются через админку
 const PRODUCTS = [
-  {id:"mix",     type:"honey",  name:"Разнотравье", color:[.96,.58,.04], text:"Янтарный, с ароматом луговых цветов."},
-  {id:"buck",    type:"honey",  name:"Гречишный",   color:[.50,.15,.015],text:"Тёмный мёд с терпким вкусом и карамельной нотой."},
+  {id:"mix",     type:"honey",  name:"Разнотравье", color:[.96,.58,.04], text:""},
+  {id:"buck",    type:"honey",  name:"Гречишный",   color:[.50,.15,.015],text:""},
   {id:"almond",  type:"urbech", name:"Миндальный",  color:[.66,.43,.23], text:"Состав: миндаль и 10% сахара."},
   {id:"peanut",  type:"urbech", name:"Арахисовый",  color:[.70,.42,.14], text:"Состав: арахис и 10% сахара."},
   {id:"hazel",   type:"urbech", name:"Из фундука",  color:[.40,.21,.09], text:"Состав: фундук и 10% сахара."},
@@ -437,7 +437,7 @@ const Scene = (() => {
   const ball=lathe(arc(0,0,1,-H,H,12),20);
 
   const tex=gl.createTexture(), tc=document.createElement('canvas');tc.width=2048;tc.height=512;
-  function setLabel(title='Honey',sub='for Kz'){const x=tc.getContext('2d');x.setTransform(1,0,0,512/340,0,0);
+  function setLabel(title='Honey',sub='From Kz'){const x=tc.getContext('2d');x.setTransform(1,0,0,512/340,0,0);
     const L=THEME.label,main=light(L)?blend(THEME.accent,'#000000',.55):blend(THEME.accent,'#ffffff',.5);
     x.fillStyle=L;x.fillRect(0,0,2048,340);
     x.strokeStyle=THEME.accent;x.lineWidth=5;[14,326].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(2048,y);x.stroke();});
@@ -540,7 +540,7 @@ const Scene = (() => {
   }
   function thumbs(){
     const w=cv.width,h=cv.height;cv.width=440;cv.height=520;
-    const out=PRODUCTS.map(p=>{const u=p.type==='urbech';u?setLabel('Urbech','For Dagestan'):setLabel();begin();camera(440/520);gl.uniform1f(U.time,1);
+    const out=PRODUCTS.map(p=>{const u=p.type==='urbech';u?setLabel('Urbech','From Dagestan'):setLabel();begin();camera(440/520);gl.uniform1f(U.time,1);
       const J=chain(T(0,-.17,0),S(1.72),RX(.2),RY(-.12));jarSolid(J,p.color,null,u?5:1);jarGlass(J);return cv.toDataURL('image/png');});
     cv.width=w||1;cv.height=h||1;setLabel();return out;}
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.hidden=true;});
@@ -556,7 +556,7 @@ const title=p=>p.type==='honey'?`Мёд «${p.name}»`:`Урбеч ${p.name.toLo
 const chosen={};
 for(const type of Object.keys(SIZES))$('grid-'+type).innerHTML=PRODUCTS.filter(p=>p.type===type).map(p=>{chosen[p.id]=SIZES[type][0];
   return `<article class="card" data-id="${p.id}" style="--tone:rgb(${p.color.map(c=>Math.round(c*255))})">
-  <div class="jar"><span></span></div><span class="badge ${inStock(p)?'yes':''}">${inStock(p)?'В наличии':'Нет в наличии'}</span><h3>${p.name}</h3><p>${p.text}</p>
+  <div class="jar"><span></span></div><span class="badge ${inStock(p)?'yes':''}">${inStock(p)?'В наличии':'Нет в наличии'}</span><h3>${p.name}</h3>${p.text?`<p>${p.text}</p>`:''}
   <div class="sizes">${SIZES[type].map((s,i)=>`<button type="button" data-size="${s.id}" aria-pressed="${!i}">${s.name}</button>`).join('')}</div>
   <div class="buy"><span class="price">${money(priceOf(p,SIZES[type][0]))}</span><button class="btn small" type="button" data-add>${inStock(p)?'В корзину':'Предзаказ'}</button></div></article>`;}).join('');
 let cart={};
@@ -710,7 +710,7 @@ $('themeSave').onclick=()=>{const next=copy();next.theme={...THEME};
 if(Scene){
   const boot=()=>{Scene.label();Scene.thumbs().forEach((src,i)=>{document.querySelectorAll('.jar')[i].innerHTML=`<img src="${src}" alt="Банка: ${title(PRODUCTS[i])}">`;});};
   boot();Scene.run();redraw=()=>{Scene.accent();boot();};
-  if(document.fonts)Promise.all([document.fonts.load('700 100px Unbounded','Honey'),document.fonts.load('400 62px Pacifico','for Kz For Dagestan')]).then(boot).catch(()=>{});
+  if(document.fonts)Promise.all([document.fonts.load('700 100px Unbounded','Honey'),document.fonts.load('400 62px Pacifico','From Kz From Dagestan')]).then(boot).catch(()=>{});
 }
 </script>
 
